@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using ShopList.Maui.Data;
 using ShopList.Maui.Models;
 using ShopList.Maui.Views;
 using System.Collections.ObjectModel;
@@ -13,31 +14,13 @@ namespace ShopList.Maui.ViewModels
 
         public MainViewModel()
         {
-            Items = new ObservableCollection<ShopListItem>();
-            LoadItems();
+            LoadItemsAsync();
         }
 
-        private void LoadItems()
+        private async Task LoadItemsAsync()
         {
-            Items.Add(new ShopListItem
-            {
-                Nombre = "Leche",
-                Cantidad = 2,
-                Comprado = false
-            });
-            Items.Add(new ShopListItem
-            {
-                Nombre = "Pan",
-                Cantidad = 1,
-                Comprado = true
-            });
-            Items.Add(new ShopListItem
-            {
-                Nombre = "Harina",
-                Cantidad = 3,
-                Comprado = false
-            });
-
+            var allItems = await AppSQLiteDatabase.GetAllAsync();
+            Items = new ObservableCollection<ShopListItem>(allItems);
         }
 
         [RelayCommand]
