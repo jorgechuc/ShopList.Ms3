@@ -26,7 +26,37 @@ namespace ShopList.Maui.ViewModels
         [RelayCommand]
         private async Task ShowNewItemFormAsync()
         {
-            await Shell.Current.GoToAsync(nameof(EditShopListItemPage));
+            await Shell.Current.GoToAsync(
+                nameof(EditShopListItemPage),
+                parameters: new Dictionary<string, object>
+                {
+                    {"Item", new ShopListItem() },
+                    {"ParentRefreshAction", 
+                        (Func<ShopListItem, Task>) RefreshAddedItemAsync }
+                });
+        }
+
+        [RelayCommand]
+        private async Task ShowItemDetailsFormAsync(ShopListItem editedItem)
+        {
+            await Shell.Current.GoToAsync(
+                nameof(ItemDetailsPage),
+                parameters: new Dictionary<string, object>
+                {
+                    {"Item", editedItem},
+                    {"ParentRefreshAction", 
+                        (Func<ShopListItem, Task>) RefreshEditedItemAsync}
+                });
+        }
+
+        private async Task RefreshAddedItemAsync(ShopListItem newItem)
+        {
+
+        }
+
+        private async Task RefreshEditedItemAsync(ShopListItem item)
+        {
+
         }
     }
 }

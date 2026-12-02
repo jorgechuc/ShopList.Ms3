@@ -13,6 +13,9 @@ namespace ShopList.Maui
             Routing.RegisterRoute(
                 nameof(EditShopListItemPage),
                 typeof(EditShopListItemPage));
+            Routing.RegisterRoute(
+                nameof(ItemDetailsPage),
+                typeof(ItemDetailsPage));
         }
     }
 }
